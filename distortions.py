@@ -48,7 +48,7 @@ PROPS = {
 }
 
 
-def region(x, attn, target, area, prop=None, seed=0, n_match=64, smooth=0.0):
+def region(x, attn, target, area, prop=None, seed=0, n_match=64, smooth=0.1):
     size, seeds = x.shape[-2:], torch.as_tensor(seed).expand(len(x))
     up = lambda a: F.interpolate(a[:, None].float(), size, mode="bilinear", align_corners=False)
     a = up(attn)
